@@ -7,7 +7,7 @@ echo "🔨 Building LM-Polygraph Docker image..."
 
 # Build the image
 docker build -t lm-polygraph:latest .
-docker tag lm-polygraph:latest ghcr.io/infinitumnihil/lm-polygraph:latest
+docker tag lm-polygraph:latest ghcr.io/ntinfinitumnihil/lm-polygraph:latest
 
 echo "✅ Build complete!"
 echo ""
@@ -22,4 +22,4 @@ echo "    --link test-redis:test-redis \\"
 echo "    lm-polygraph:latest"
 echo ""
 echo "📤 To push to GitHub Container Registry:"
-echo "  docker push ghcr.io/infinitumnihil/lm-polygraph:latest"
+echo "  docker push ghcr.io/ntinfinitumnihil/lm-polygraph:latest"

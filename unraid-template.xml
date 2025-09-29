@@ -1,12 +1,12 @@
 <?xml version="1.0"?>
 <Container version="2">
   <Name>lm-polygraph</Name>
-  <Repository>ghcr.io/infinitumnihil/lm-polygraph:latest</Repository>
+  <Repository>ghcr.io/ntinfinitumnihil/lm-polygraph:latest</Repository>
   <Registry>https://ghcr.io</Registry>
   <Network>bridge</Network>
   <Privileged>false</Privileged>
-  <Support>https://github.com/infinitumnihil/lm-polygraph-docker</Support>
-  <Project>https://github.com/infinitumnihil/lm-polygraph-docker</Project>
+  <Support>https://github.com/NTinfinitumnihil/lm-polygraph-docker</Support>
+  <Project>https://github.com/NTinfinitumnihil/lm-polygraph-docker</Project>
   <Overview>ORCA-trained uncertainty detection service with Redis queue support. Memory-optimized for GTX 1660 Ti (6GB VRAM). Provides AI uncertainty scoring for text analysis.</Overview>
   <Category>AI: Productivity:</Category>
   <WebUI>http://[IP]:[PORT:8081]/</WebUI>
