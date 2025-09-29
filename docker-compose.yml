@@ -1,0 +1,69 @@
+version: '3.8'
+
+services:
+  # Redis for request queuing
+  lm-polygraph-redis:
+    image: redis:7-alpine
+    container_name: lm-polygraph-redis
+    volumes:
+      - /mnt/user/appdata/lm-polygraph/redis:/data
+    ports:
+      - "6379:6379"
+    command: redis-server --appendonly yes --maxmemory 512mb --maxmemory-policy allkeys-lru
+    restart: unless-stopped
+    networks:
+      - lm-polygraph-net
+
+  # LM-Polygraph uncertainty scoring service
+  lm-polygraph:
+    image: ghcr.io/infinitumnihil/lm-polygraph:latest
+    container_name: lm-polygraph
+    runtime: nvidia
+    depends_on:
+      - lm-polygraph-redis
+    environment:
+      # GPU Settings
+      - NVIDIA_VISIBLE_DEVICES=0
+      - CUDA_VISIBLE_DEVICES=0
+
+      # Memory Optimizations for GTX 1660 Ti (6GB)
+      - MODEL_DTYPE=float16
+      - MAX_BATCH_SIZE=1
+      - PYTORCH_CUDA_ALLOC_CONF=max_split_size_mb:128
+
+      # Redis Queue Settings
+      - REDIS_HOST=lm-polygraph-redis
+      - REDIS_PORT=6379
+      - REDIS_MAX_QUEUE=1000
+      - REDIS_TTL=300  # 5 minutes before requests expire
+
+      # Processing Settings
+      - WORKER_THREADS=1  # Single GPU, process sequentially
+      - REQUEST_TIMEOUT=30  # seconds per request
+
+      # Model Settings
+      - MODEL_NAME=falcon-7b-orca
+      - MODEL_QUANTIZATION=4bit  # Critical for 6GB VRAM
+
+    volumes:
+      - /mnt/user/appdata/lm-polygraph/models:/models
+      - /mnt/user/appdata/lm-polygraph/cache:/cache
+    ports:
+      - "8080:8080"  # API endpoint
+      - "8081:8081"  # Dashboard
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 8G
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    networks:
+      - lm-polygraph-net
+
+networks:
+  lm-polygraph-net:
+    driver: bridge

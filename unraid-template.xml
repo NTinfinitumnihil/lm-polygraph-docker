@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>lm-polygraph</Name>
+  <Repository>ghcr.io/infinitumnihil/lm-polygraph:latest</Repository>
+  <Registry>https://ghcr.io</Registry>
+  <Network>bridge</Network>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/infinitumnihil/lm-polygraph-docker</Support>
+  <Project>https://github.com/infinitumnihil/lm-polygraph-docker</Project>
+  <Overview>ORCA-trained uncertainty detection service with Redis queue support. Memory-optimized for GTX 1660 Ti (6GB VRAM). Provides AI uncertainty scoring for text analysis.</Overview>
+  <Category>AI: Productivity:</Category>
+  <WebUI>http://[IP]:[PORT:8081]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/infinitumnihil/lm-polygraph-docker/main/unraid-template.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/infinitumnihil/lm-polygraph-docker/main/icon.png</Icon>
+  <ExtraParams>--runtime=nvidia</ExtraParams>
+  <PostArgs/>
+  <DonateText>If you find this useful, consider supporting the project</DonateText>
+  <DonateLink>https://github.com/sponsors/infinitumnihil</DonateLink>
+  <Requires>Redis container or external Redis instance at 10.72.0.150:6379</Requires>
+  <Config Name="API Port" Target="8080" Default="8080" Mode="tcp" Description="API endpoint port" Type="Port" Display="always" Required="true" Mask="false">8080</Config>
+  <Config Name="Dashboard Port" Target="8081" Default="8081" Mode="tcp" Description="Web dashboard port" Type="Port" Display="always" Required="true" Mask="false">8081</Config>
+  <Config Name="Models Directory" Target="/models" Default="/mnt/user/appdata/lm-polygraph/models" Mode="rw" Description="Directory containing ORCA-trained models" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/lm-polygraph/models</Config>
+  <Config Name="Cache Directory" Target="/cache" Default="/mnt/user/appdata/lm-polygraph/cache" Mode="rw" Description="Model cache directory" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/lm-polygraph/cache</Config>
+  <Config Name="Redis Host" Target="REDIS_HOST" Default="10.72.0.150" Mode="" Description="Redis server IP address" Type="Variable" Display="always" Required="true" Mask="false">10.72.0.150</Config>
+  <Config Name="Redis Port" Target="REDIS_PORT" Default="6379" Mode="" Description="Redis server port" Type="Variable" Display="always" Required="true" Mask="false">6379</Config>
+  <Config Name="Model Precision" Target="MODEL_DTYPE" Default="float16" Mode="" Description="Model precision (float16 for 6GB VRAM, float32 for more)" Type="Variable" Display="advanced" Required="false" Mask="false">float16</Config>
+  <Config Name="Model Quantization" Target="MODEL_QUANTIZATION" Default="4bit" Mode="" Description="Model quantization (4bit for 6GB, 8bit for 8GB+, none for 12GB+)" Type="Variable" Display="advanced" Required="false" Mask="false">4bit</Config>
+  <Config Name="Max Batch Size" Target="MAX_BATCH_SIZE" Default="1" Mode="" Description="Maximum batch size (1 for 6GB VRAM)" Type="Variable" Display="advanced" Required="false" Mask="false">1</Config>
+  <Config Name="Request TTL" Target="REDIS_TTL" Default="300" Mode="" Description="Seconds before completed requests expire in Redis" Type="Variable" Display="advanced" Required="false" Mask="false">300</Config>
+  <Config Name="Max Queue Size" Target="REDIS_MAX_QUEUE" Default="1000" Mode="" Description="Maximum requests in queue" Type="Variable" Display="advanced" Required="false" Mask="false">1000</Config>
+  <Config Name="NVIDIA Visible Devices" Target="NVIDIA_VISIBLE_DEVICES" Default="0" Mode="" Description="GPU device ID" Type="Variable" Display="advanced" Required="true" Mask="false">0</Config>
+  <Config Name="CUDA Visible Devices" Target="CUDA_VISIBLE_DEVICES" Default="0" Mode="" Description="CUDA device ID" Type="Variable" Display="advanced" Required="true" Mask="false">0</Config>
+</Container>
